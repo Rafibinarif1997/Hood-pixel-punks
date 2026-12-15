@@ -61,9 +61,9 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
   <div class="modalbox">
     <div class="flip-stage"><div class="flip-card" id="flipCard">
       <div class="modalart"><img id="modalImage" alt="Hood Pixel Punk preview"><button class="show-reward" id="showReward">SHOW REWARD</button></div>
-      <div class="modalart reward-back"><div class="back-label">HOOD PIXEL PUNKS</div><div class="back-note">YOUR RANDOM REWARD</div><div class="reward-amount" id="rewardAmount">0 $HPF</div><div class="back-note">$HPF TOKEN</div><div class="reward-delivery">No claim needed. Your reward will be sent automatically when distribution begins.</div></div>
+      <div class="modalart reward-back"><div class="back-label">HOOD PIXEL PUNKS</div><div class="back-note">YOUR RANDOM REWARD</div><div class="reward-amount" id="rewardAmount">0 $HPP</div><div class="back-note">$HPP TOKEN</div><div class="reward-delivery">No claim needed. Your reward will be sent automatically when distribution begins.</div></div>
     </div></div>
-    <div class="modalinfo"><div><div class="modalid" id="modalId">PUNK #001</div><h2>HOOD PIXEL PUNK</h2><p>Reveal the random $HPF reward on the back of your punk.</p></div>
+    <div class="modalinfo"><div><div class="modalid" id="modalId">PUNK #001</div><h2>HOOD PIXEL PUNK</h2><p>Reveal the random $HPP reward on the back of your punk.</p></div>
       <div class="modalactions"><button id="prev">← PREV</button><button id="next">NEXT →</button></div>
     </div>
   </div>
@@ -102,8 +102,8 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
     visible=PAGE;render();
   }
   function openModal(n){activeId=n;modal.classList.add('open');document.body.style.overflow='hidden';syncModal()}
-  function syncModal(){document.getElementById('modalImage').src=file(activeId);document.getElementById('modalImage').alt='Hood Pixel Punk #'+String(activeId).padStart(3,'0');document.getElementById('modalId').textContent='PUNK #'+String(activeId).padStart(3,'0');document.getElementById('flipCard').classList.remove('flipped');document.getElementById('rewardAmount').textContent='0 $HPF'}
-  function revealReward(){const amount=Math.floor(Math.random()*10000)+1;document.getElementById('rewardAmount').textContent=amount.toLocaleString()+' $HPF';document.getElementById('flipCard').classList.add('flipped')}
+  function syncModal(){document.getElementById('modalImage').src=file(activeId);document.getElementById('modalImage').alt='Hood Pixel Punk #'+String(activeId).padStart(3,'0');document.getElementById('modalId').textContent='PUNK #'+String(activeId).padStart(3,'0');document.getElementById('flipCard').classList.remove('flipped');document.getElementById('rewardAmount').textContent='0 $HPP'}
+  function revealReward(){const amount=Math.floor(Math.random()*10000)+1;document.getElementById('rewardAmount').textContent=amount.toLocaleString()+' $HPP';document.getElementById('flipCard').classList.add('flipped')}
   function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
   function move(step){const i=filtered.indexOf(activeId);const next=i<0?0:(i+step+filtered.length)%filtered.length;activeId=filtered[next]||activeId;syncModal()}
   search.addEventListener('input',update);sort.addEventListener('change',update);
