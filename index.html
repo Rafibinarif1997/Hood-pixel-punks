@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ed">
+<meta name="description" content="Explore all 666 Hood Pixel Punks. A pixel collection on Robinhood.">
+<title>Hood Pixel Punks — The Collection</title>
+<style>
+:root{--paper:#f5f3ed;--ink:#171717;--muted:#77756e;--line:#dedbd2;--lime:#c9f36a;--card:#fffefa;--pixel: "Courier New",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit}.wrap{width:min(1440px,calc(100% - 44px));margin:auto}
+.topline{height:38px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font:11px var(--pixel);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:12px;height:12px;background:var(--lime);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.hero{padding:66px 0 38px;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:end}
+.eyebrow{font:12px var(--pixel);letter-spacing:.14em;text-transform:uppercase;color:#69675f;margin:0 0 16px}
+h1{font:900 clamp(46px,8vw,104px)/.88 var(--pixel);letter-spacing:-.09em;margin:0;max-width:900px}
+h1 span{display:block;color:#858278}
+.intro{max-width:360px;font-size:15px;line-height:1.65;color:#5e5c55;margin:0 0 5px}
+.stats{display:flex;gap:26px;margin-top:32px}.stat{border-left:2px solid var(--ink);padding-left:12px}.stat strong{display:block;font: bold 25px var(--pixel)}.stat small{font:10px var(--pixel);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.rule{height:1px;background:var(--ink);opacity:.8}
+.toolbar{padding:22px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{position:relative}.search input{width:min(330px,72vw);height:44px;border:1px solid #c9c6bc;background:var(--card);padding:0 14px 0 40px;font:13px var(--pixel);outline:none;border-radius:0}.search input:focus{border-color:var(--ink);box-shadow:3px 3px 0 var(--lime)}.search:before{content:"⌕";position:absolute;left:14px;top:8px;font-size:23px}
+select,.viewbtn{height:44px;border:1px solid #c9c6bc;background:var(--card);padding:0 14px;font:11px var(--pixel);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);border-radius:0}
+.counter{font:11px var(--pixel);color:var(--muted);letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px;padding-bottom:28px}
+.item{min-width:0;cursor:pointer;outline:none}.art{background:#e8e5dc;border:1px solid #d7d3c8;aspect-ratio:1;overflow:hidden;position:relative;transition:transform .18s,box-shadow .18s}.item:hover .art,.item:focus-visible .art{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}.art img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}.itemmeta{display:flex;justify-content:space-between;align-items:center;padding:10px 1px 0;font:11px var(--pixel);letter-spacing:.04em}.itemmeta span:last-child{color:var(--muted)}
+.loadrow{text-align:center;padding:18px 0 70px}.loadbtn{background:var(--lime);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:15px 25px;font: bold 12px var(--pixel);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.loadbtn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.empty{padding:60px 10px;text-align:center;font:14px var(--pixel);color:var(--muted);grid-column:1/-1}
+footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:10px var(--pixel);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.modal{position:fixed;inset:0;background:rgba(15,15,14,.92);z-index:10;display:none;align-items:center;justify-content:center;padding:24px}.modal.open{display:flex}.modalbox{width:min(900px,100%);display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:center}.modalart{background:#e8e5dc;border:1px solid #777;aspect-ratio:1;max-height:calc(100vh - 90px)}.modalart img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.modalinfo{color:white;font-family:var(--pixel)}.modalid{font-size:12px;color:#b6b4ac;letter-spacing:.12em}.modalinfo h2{font-size:26px;margin:10px 0}.modalinfo p{font-size:11px;line-height:1.7;color:#b6b4ac}.modalactions{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}.modalactions button,.close{background:transparent;color:white;border:1px solid #777;padding:12px 14px;font:11px var(--pixel);cursor:pointer}.modalactions button:hover,.close:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}.close{position:absolute;right:22px;top:20px;font-size:18px;padding:8px 13px}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 16px}}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}.hero{grid-template-columns:1fr;padding:48px 0 28px;gap:22px}.intro{max-width:520px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px}.stats{margin-top:24px}.modalbox{grid-template-columns:1fr;max-width:560px;gap:14px}.modalart{max-height:65vh}.modalinfo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.modalinfo h2{font-size:20px;margin:0}.modalinfo p{display:none}.modalactions{margin:0}.close{right:12px;top:10px}}
+@media(max-width:420px){h1{font-size:47px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topline{font-size:9px}.toolbar{align-items:flex-start}.counter{width:100%}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="topline"><div class="brand"><i class="mark"></i> Hood Pixel Punks</div><div>Digital collectibles · 001—666</div></div>
+  <section class="hero">
+    <div><p class="eyebrow">The pixel collection / 2026</p><h1>HOOD PIXEL<span>PUNKS.</span></h1>
+      <div class="stats"><div class="stat"><strong>666</strong><small>Total Punks</small></div><div class="stat"><strong>001–666</strong><small>Collection range</small></div><div class="stat"><strong>100%</strong><small>Pixel energy</small></div></div>
+    </div>
+    <p class="intro">A crew of 666 unique pixel characters. Explore the collection, find your favourite punk, and open each piece up close.</p>
+  </section>
+  <div class="rule"></div>
+  <section class="toolbar">
+    <div class="tools">
+      <label class="search"><input id="search" type="search" placeholder="Search punk number..." autocomplete="off" aria-label="Search by punk number"></label>
+      <select id="sort" aria-label="Sort collection"><option value="asc">Oldest first</option><option value="desc">Newest first</option></select>
+    </div>
+    <div class="counter" id="counter">SHOWING 0 / 666</div>
+  </section>
+</header>
+<main class="wrap">
+  <section class="grid" id="grid" aria-label="Hood Pixel Punks collection"></section>
+  <div class="loadrow"><button class="loadbtn" id="loadMore">Load more punks +</button></div>
+</main>
+<footer class="wrap"><span>© Hood Pixel Punks</span><span>Built for the pixel culture</span><span>666 unique characters</span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="NFT preview">
+  <button class="close" id="close" aria-label="Close preview">✕</button>
+  <div class="modalbox">
+    <div class="modalart"><img id="modalImage" alt="Hood Pixel Punk preview"></div>
+    <div class="modalinfo"><div><div class="modalid" id="modalId">PUNK #001</div><h2>HOOD PIXEL PUNK</h2><p>One of 666 characters in the Hood Pixel Punks collection.</p></div>
+      <div class="modalactions"><button id="prev">← PREV</button><button id="next">NEXT →</button></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const TOTAL = 666, PAGE = 60;
+  const grid = document.getElementById('grid'), search = document.getElementById('search');
+  const sort = document.getElementById('sort'), counter = document.getElementById('counter');
+  const loadMore = document.getElementById('loadMore'), modal = document.getElementById('modal');
+  let visible = PAGE, activeId = 1, filtered = Array.from({length:TOTAL},(_,i)=>i+1);
+  const file = n => './nfts/' + String(n).padStart(3,'0') + '.png';
+  const card = n => {
+    const el = document.createElement('article'); el.className='item'; el.tabIndex=0;
+    el.setAttribute('aria-label','Open Hood Pixel Punk number '+n);
+    const art=document.createElement('div');art.className='art';
+    const img=document.createElement('img');img.src=file(n);img.alt='Hood Pixel Punk #'+String(n).padStart(3,'0');img.loading='lazy';img.decoding='async';
+    img.onerror=()=>{img.style.display='none';art.style.background='#d8d4ca';art.innerHTML='<span style="display:grid;place-items:center;height:100%;font:12px Courier New;color:#777">IMAGE NOT FOUND</span>'};
+    art.appendChild(img);
+    const meta=document.createElement('div');meta.className='itemmeta';meta.innerHTML='<span>HOOD PUNK</span><span>#'+String(n).padStart(3,'0')+'</span>';
+    el.append(art,meta);el.addEventListener('click',()=>openModal(n));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(n)}});
+    return el;
+  };
+  function render(reset=true){
+    if(reset)grid.innerHTML='';
+    const slice=filtered.slice(0,visible);
+    if(!slice.length){grid.innerHTML='<div class="empty">NO PUNKS FOUND — TRY ANOTHER NUMBER.</div>'}
+    else slice.forEach(n=>grid.appendChild(card(n)));
+    counter.textContent='SHOWING '+slice.length+' / '+filtered.length+' PUNKS';
+    loadMore.style.display=visible>=filtered.length?'none':'inline-block';
+  }
+  function update(){
+    const q=search.value.trim().replace(/^#/,'');
+    filtered=Array.from({length:TOTAL},(_,i)=>i+1).filter(n=>!q||String(n).includes(q));
+    if(sort.value==='desc')filtered.reverse();
+    visible=PAGE;render();
+  }
+  function openModal(n){activeId=n;modal.classList.add('open');document.body.style.overflow='hidden';syncModal()}
+  function syncModal(){document.getElementById('modalImage').src=file(activeId);document.getElementById('modalImage').alt='Hood Pixel Punk #'+String(activeId).padStart(3,'0');document.getElementById('modalId').textContent='PUNK #'+String(activeId).padStart(3,'0')}
+  function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+  function move(step){const i=filtered.indexOf(activeId);const next=i<0?0:(i+step+filtered.length)%filtered.length;activeId=filtered[next]||activeId;syncModal()}
+  search.addEventListener('input',update);sort.addEventListener('change',update);
+  loadMore.addEventListener('click',()=>{visible+=PAGE;render()});
+  document.getElementById('close').addEventListener('click',closeModal);
+  document.getElementById('prev').addEventListener('click',()=>move(-1));
+  document.getElementById('next').addEventListener('click',()=>move(1));
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeModal();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+  render();
+})();
+</script>
+</body>
+</html>
