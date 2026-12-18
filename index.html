@@ -148,7 +148,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
     const handle=document.getElementById('gtdHandle').value.trim().replace(/^@/,'');
     const postUrl=document.getElementById('gtdPost').value.trim();
     const wallet=document.getElementById('gtdWallet').value.trim();
-    if(!/^https?:\\/\\/(www\\.)?(x\\.com|twitter\\.com)\\//i.test(postUrl)){gtdStatus.textContent='Please enter a valid X post URL.';gtdSubmit.disabled=false;return}
+    if(!(postUrl.startsWith('https://x.com/')||postUrl.startsWith('https://www.x.com/')||postUrl.startsWith('https://twitter.com/')||postUrl.startsWith('https://www.twitter.com/'))){gtdStatus.textContent='Please enter a valid X post URL.';gtdSubmit.disabled=false;return}
     const payload={x_handle:'@'+handle,x_post_url:postUrl,wallet_address:wallet,task_confirmations:{follow:true,like:true,repost:true,pin:true,created_post:true},campaign_post_url:'https://x.com/hoodpixelpunks/status/2133083974008250825'};
     try{
       const response=await fetch('https://manewphhxxhzargnykav.supabase.co/rest/v1/gtd_registrations',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_3UY4tT366FmtFk2LskbZVA_J_-b1TLO','Authorization':'Bearer sb_publishable_3UY4tT366FmtFk2LskbZVA_J_-b1TLO','Prefer':'return=minimal'},body:JSON.stringify(payload)});
