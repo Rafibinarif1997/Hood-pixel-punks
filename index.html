@@ -177,7 +177,15 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
       const response=await fetch('https://manewphhxxhzargnykav.supabase.co/rest/v1/gtd_registrations',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_3UY4tT366FmtFk2LskbZVA_J_-b1TLO','Authorization':'Bearer sb_publishable_3UY4tT366FmtFk2LskbZVA_J_-b1TLO','Prefer':'return=minimal'},body:JSON.stringify(payload)});
       if(!response.ok){const detail=await response.text();throw new Error(response.status===404||response.status===400?'Database table is not ready yet. Please try again later.':detail)}
       localStorage.setItem(browserSubmittedKey,'1');gtdForm.reset();gtdStatus.textContent='Registration submitted! This browser, wallet, X username and post cannot be used for another registration.';gtdSubmit.disabled=false;
-    }catch(err){gtdStatus.textContent=err.message||'Submission failed. Please try again.';gtdSubmit.disabled=false}
+    }catch(err){
+      const msg=String(err.message||'');
+      if(msg.includes('23505')||msg.toLowerCase().includes('duplicate key')||msg.toLowerCase().includes('unique constraint')){
+        gtdStatus.textContent='This wallet, X username, or X post has already been used for a GTD registration. Only one registration is allowed.';
+      }else{
+        gtdStatus.textContent=err.message||'Submission failed. Please try again.';
+      }
+      gtdSubmit.disabled=false;
+    }
   });
 
   render();
