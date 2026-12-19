@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
     <div class="gtd-task"><span>1. Follow @hoodpixelpunks</span><a href="https://x.com/hoodpixelpunks" target="_blank" rel="noopener">OPEN X ↗</a></div>
     <div class="gtd-task"><span>2. Like the campaign post</span><a href="https://x.com/hoodpixelpunks/status/2134115189297680451" target="_blank" rel="noopener">OPEN POST ↗</a></div>
     <div class="gtd-task"><span>3. Repost the campaign post</span><a href="https://x.com/hoodpixelpunks/status/2134115189297680451" target="_blank" rel="noopener">OPEN POST ↗</a></div>
-    <div class="gtd-task"><span>4. Create an X post with a gallery image</span><a id="createXPost" href="https://twitter.com/intent/tweet?text=More%20than%20pixels.%20More%20than%20a%20PFP.%20Something%20is%20hidden%20behind%20every%20Hood%20Pixel%20Punk.%20%40hoodpixelpunks" target="_blank" rel="noopener">CREATE POST + IMAGE ↗</a></div>
+    <div class="gtd-task"><span>4. Create an X post with a gallery image</span><a id="createXPost" href="https://twitter.com/intent/tweet?text=Whitelist%20registration%20for%20Hood%20Pixel%20Punks%20is%20officially%20LIVE%21%0A%0Ahoodpixelpunks.xyz%0A%0ASecure%20your%20spot%20and%20become%20part%20of%20the%20movement.%20%F0%9F%91%BE%0A%0ADon%27t%20miss%20your%20chance%21%20Stay%20with%20%40hoodpixelpunks" target="_blank" rel="noopener">CREATE POST + IMAGE ↗</a></div>
     <form id="gtdForm">
       <label class="gtd-field"><span>Your X username</span><input id="gtdHandle" name="x_handle" placeholder="@yourusername" required maxlength="40" autocomplete="off"></label>
       <label class="gtd-field"><span>Your published X post URL</span><input id="gtdPost" name="x_post_url" type="url" placeholder="https://x.com/..." required></label>
@@ -154,23 +154,10 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
   if(!browserId){browserId=(crypto.randomUUID?crypto.randomUUID():('hpp-'+Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem(browserIdKey,browserId);}
   document.getElementById('openGtd').addEventListener('click',()=>gtdModal.classList.add('open'));
   document.getElementById('closeGtd').addEventListener('click',()=>gtdModal.classList.remove('open'));
-  document.getElementById('createXPost').addEventListener('click',async e=>{
+  document.getElementById('createXPost').addEventListener('click',e=>{
     e.preventDefault();
-    const postText='Whitelist registration for Hood Pixel Punks is officially LIVE!\n\nhoodpixelpunks.xyz\n\nSecure your spot and become part of the movement. 👾\n\nDon\'t miss your chance! Stay with @hoodpixelpunks';
-    try{
-      const imageResponse=await fetch('./nfts/001.png');
-      if(!imageResponse.ok)throw new Error('Gallery image unavailable');
-      const imageBlob=await imageResponse.blob();
-      const imageFile=new File([imageBlob],'hood-pixel-punk-001.png',{type:imageBlob.type||'image/png'});
-      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[imageFile]})){
-        await navigator.share({files:[imageFile],text:postText,title:'Hood Pixel Punks'});
-        return;
-      }
-    }catch(err){
-      if(err&&err.name==='AbortError')return;
-    }
-    window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(postText),'_blank','noopener');
-    gtdStatus.textContent='Image sharing is not supported in this browser. The X composer opened without the image; attach gallery image #001 manually.';
+    const postText='Whitelist registration for Hood Pixel Punks is officially LIVE!\\n\\nhoodpixelpunks.xyz\\n\\nSecure your spot and become part of the movement. 👾\\n\\nDon\\'t miss your chance! Stay with @hoodpixelpunks';
+    window.location.assign('https://twitter.com/intent/tweet?text='+encodeURIComponent(postText));
   });
   gtdModal.addEventListener('click',e=>{if(e.target===gtdModal)gtdModal.classList.remove('open')});
   gtdForm.addEventListener('submit',async e=>{
