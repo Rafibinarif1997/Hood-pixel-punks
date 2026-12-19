@@ -87,8 +87,8 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
     <div class="gtd-head"><h2>JOIN THE WHITELIST</h2><button class="gtd-close" id="closeGtd" aria-label="Close">✕</button></div>
     <p class="gtd-sub">Complete the social tasks, publish your X post, and submit your wallet to apply for the Hood Pixel Punks whitelist. Submission is an application and does not guarantee a spot.</p>
     <div class="gtd-task"><span>1. Follow @hoodpixelpunks</span><a href="https://x.com/hoodpixelpunks" target="_blank" rel="noopener">OPEN X ↗</a></div>
-    <div class="gtd-task"><span>2. Like the campaign post</span><a href="https://x.com/hoodpixelpunks/status/2133083974008250825" target="_blank" rel="noopener">OPEN POST ↗</a></div>
-    <div class="gtd-task"><span>3. Repost the campaign post</span><a href="https://x.com/hoodpixelpunks/status/2133083974008250825" target="_blank" rel="noopener">OPEN POST ↗</a></div>
+    <div class="gtd-task"><span>2. Like the campaign post</span><a href="https://x.com/hoodpixelpunks/status/2134115189297680451" target="_blank" rel="noopener">OPEN POST ↗</a></div>
+    <div class="gtd-task"><span>3. Repost the campaign post</span><a href="https://x.com/hoodpixelpunks/status/2134115189297680451" target="_blank" rel="noopener">OPEN POST ↗</a></div>
     <div class="gtd-task"><span>4. Create an X post with a gallery image</span><a id="createXPost" href="https://twitter.com/intent/tweet?text=More%20than%20pixels.%20More%20than%20a%20PFP.%20Something%20is%20hidden%20behind%20every%20Hood%20Pixel%20Punk.%20%40hoodpixelpunks" target="_blank" rel="noopener">CREATE POST + IMAGE ↗</a></div>
     <form id="gtdForm">
       <label class="gtd-field"><span>Your X username</span><input id="gtdHandle" name="x_handle" placeholder="@yourusername" required maxlength="40" autocomplete="off"></label>
@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
   document.getElementById('closeGtd').addEventListener('click',()=>gtdModal.classList.remove('open'));
   document.getElementById('createXPost').addEventListener('click',async e=>{
     e.preventDefault();
-    const postText='More than pixels. More than a PFP. Something is hidden behind every Hood Pixel Punk. @hoodpixelpunks';
+    const postText='Whitelist registration for Hood Pixel Punks is officially LIVE!\n\nhoodpixelpunks.xyz\n\nSecure your spot and become part of the movement. 👾\n\nDon\'t miss your chance! Stay with @hoodpixelpunks';
     try{
       const imageResponse=await fetch('./nfts/001.png');
       if(!imageResponse.ok)throw new Error('Gallery image unavailable');
@@ -182,7 +182,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
     if(localStorage.getItem(browserSubmittedKey)==='1'){gtdStatus.textContent='This browser has already submitted a whitelist application.';gtdSubmit.disabled=false;return}
     let normalizedPostUrl;
     try{const u=new URL(postUrl);u.search='';u.hash='';normalizedPostUrl=u.href.replace(/\/$/,'').toLowerCase()}catch(_){gtdStatus.textContent='Please enter a valid X post URL.';gtdSubmit.disabled=false;return}
-    const payload={browser_id:browserId,x_handle:'@'+handle.toLowerCase(),x_post_url:normalizedPostUrl,wallet_address:wallet.toLowerCase(),task_confirmations:{follow:true,like:true,repost:true,created_post:true},campaign_post_url:'https://x.com/hoodpixelpunks/status/2133083974008250825'};
+    const payload={browser_id:browserId,x_handle:'@'+handle.toLowerCase(),x_post_url:normalizedPostUrl,wallet_address:wallet.toLowerCase(),task_confirmations:{follow:true,like:true,repost:true,created_post:true},campaign_post_url:'https://x.com/hoodpixelpunks/status/2134115189297680451'};
     try{
       const response=await fetch('https://manewphhxxhzargnykav.supabase.co/rest/v1/gtd_registrations',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_3UY4tT366FmtFk2LskbZVA_J_-b1TLO','Authorization':'Bearer sb_publishable_3UY4tT366FmtFk2LskbZVA_J_-b1TLO','Prefer':'return=minimal'},body:JSON.stringify(payload)});
       if(!response.ok){const detail=await response.text();throw new Error(response.status===404||response.status===400?'Database table is not ready yet. Please try again later.':detail)}
