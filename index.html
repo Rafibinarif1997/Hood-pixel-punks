@@ -108,13 +108,13 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
   const sort = document.getElementById('sort'), counter = document.getElementById('counter');
   const loadMore = document.getElementById('loadMore'), modal = document.getElementById('modal');
   let visible = PAGE, activeId = 1, filtered = Array.from({length:TOTAL},(_,i)=>i+1);
-  const file = n => 'https://hoodpixelpunks.xyz/nfts/' + String(n).padStart(3,'0') + '.png';
+  const file = n => './nfts/' + String(n).padStart(3,'0') + '.png';
   const card = n => {
     const el = document.createElement('article'); el.className='item'; el.tabIndex=0;
     el.setAttribute('aria-label','Open Hood Pixel Punk number '+n);
     const art=document.createElement('div');art.className='art';
     const img=document.createElement('img');img.src=file(n);img.alt='Hood Pixel Punk #'+String(n).padStart(3,'0');img.loading='lazy';img.decoding='async';
-    img.onerror=()=>{img.style.display='none';art.style.background='#d8d4ca';art.innerHTML='<span style="display:grid;place-items:center;height:100%;font:12px Courier New;color:#777">IMAGE NOT FOUND</span>'};
+    img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://raw.githubusercontent.com/Rafibinarif1997/Hood-pixel-punks/main/nfts/'+String(n).padStart(3,'0')+'.png';return;}img.style.display='none';art.style.background='#d8d4ca';art.innerHTML='<span style="display:grid;place-items:center;height:100%;font:12px Courier New;color:#777">IMAGE NOT FOUND</span>'};
     art.appendChild(img);
     const meta=document.createElement('div');meta.className='itemmeta';meta.innerHTML='<span>HOOD PUNK</span><span>#'+String(n).padStart(3,'0')+'</span>';
     el.append(art,meta);el.addEventListener('click',()=>openModal(n));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(n)}});
@@ -135,7 +135,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
     visible=PAGE;render();
   }
   function openModal(n){activeId=n;modal.classList.add('open');document.body.style.overflow='hidden';syncModal()}
-  function syncModal(){document.getElementById('modalImage').src=file(activeId);document.getElementById('modalImage').alt='Hood Pixel Punk #'+String(activeId).padStart(3,'0');document.getElementById('modalId').textContent='PUNK #'+String(activeId).padStart(3,'0');document.getElementById('flipCard').classList.remove('flipped');document.getElementById('rewardAmount').textContent='0'}
+  function syncModal(){const modalImg=document.getElementById('modalImage');modalImg.dataset.fallback='';modalImg.onerror=()=>{if(!modalImg.dataset.fallback){modalImg.dataset.fallback='1';modalImg.src='https://raw.githubusercontent.com/Rafibinarif1997/Hood-pixel-punks/main/nfts/'+String(activeId).padStart(3,'0')+'.png';}};modalImg.src=file(activeId);modalImg.alt='Hood Pixel Punk #'+String(activeId).padStart(3,'0');document.getElementById('modalId').textContent='PUNK #'+String(activeId).padStart(3,'0');document.getElementById('flipCard').classList.remove('flipped');document.getElementById('rewardAmount').textContent='0'}
   function revealReward(){const amount=Math.floor(Math.random()*10000)+1;document.getElementById('rewardAmount').textContent=amount.toLocaleString();document.getElementById('flipCard').classList.add('flipped')}
   function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
   function move(step){const i=filtered.indexOf(activeId);const next=i<0?0:(i+step+filtered.length)%filtered.length;activeId=filtered[next]||activeId;syncModal()}
