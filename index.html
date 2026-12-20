@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
     const el = document.createElement('article'); el.className='item'; el.tabIndex=0;
     el.setAttribute('aria-label','Open Hood Pixel Punk number '+n);
     const art=document.createElement('div');art.className='art';
-    const img=document.createElement('img');img.src=file(n);img.alt='Hood Pixel Punk #'+String(n).padStart(3,'0');img.loading='lazy';img.decoding='async';
+    const img=document.createElement('img');img.src=file(n);img.alt='Hood Pixel Punk #'+String(n).padStart(3,'0');img.loading='eager';img.decoding='async';
     img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://raw.githubusercontent.com/Rafibinarif1997/Hood-pixel-punks/main/nfts/'+String(n).padStart(3,'0')+'.png';return;}img.style.display='none';art.style.background='#d8d4ca';art.innerHTML='<span style="display:grid;place-items:center;height:100%;font:12px Courier New;color:#777">IMAGE NOT FOUND</span>'};
     art.appendChild(img);
     const meta=document.createElement('div');meta.className='itemmeta';meta.innerHTML='<span>HOOD PUNK</span><span>#'+String(n).padStart(3,'0')+'</span>';
