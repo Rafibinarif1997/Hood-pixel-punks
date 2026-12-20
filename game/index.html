@@ -47,12 +47,12 @@ function drawPlane(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='#171717';ct
 function drawObstacle(o){ctx.fillStyle=o.kind==='storm'?'#555b73':'#d95d4d';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.fillStyle=o.kind==='storm'?'#858ba1':'#ffd56b';ctx.fillRect(o.x-o.w/2+6,o.y-o.h/2+6,o.w-12,7);ctx.fillStyle='#252a38';ctx.fillRect(o.x-5,o.y-4,10,8)}
 function drawChip(o){ctx.fillStyle='#171717';ctx.fillRect(o.x-11,o.y-11,22,22);ctx.fillStyle='#c9f36a';ctx.fillRect(o.x-7,o.y-7,14,14);ctx.fillStyle='#171717';ctx.font='bold 12px monospace';ctx.textAlign='center';ctx.fillText('H',o.x,o.y+4)}
 function draw(){drawSky();objects.forEach(o=>o.type==='chip'?drawChip(o):drawObstacle(o));particles.forEach(p=>{ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,5,5)});drawPlane(plane.x,plane.y);ctx.fillStyle='rgba(23,23,23,.55)';ctx.font='bold 15px monospace';ctx.fillText('HPP AIRSPACE',22,30)}
-function spawn(){const chip=Math.random()<.32;objects.push({type:chip?'chip':'hazard',kind:Math.random()<.5?'storm':'hazard',x:45+Math.random()*(W-90),y:-30,w:chip?20:48+Math.random()*18,h:chip?20:32+Math.random()*20,vy:chip?(1.4+Math.min(4,chips*0.18)+Math.random()*0.5):(speed+Math.random()*1.4)})}
+function spawn(){const chip=Math.random()<.28;objects.push({type:chip?'chip':'hazard',kind:Math.random()<.5?'storm':'hazard',x:45+Math.random()*(W-90),y:-30,w:chip?20:48+Math.random()*18,h:chip?20:32+Math.random()*20,vy:chip?(1.4+Math.min(4,chips*0.18)+Math.random()*0.5):(speed+Math.random()*1.8)})}
 function burst(x,y,color){for(let i=0;i<12;i++)particles.push({x,y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,life:25,color})}
 function hit(a,b){return Math.abs(a.x-b.x)<(a.w+b.w)/2-5&&Math.abs(a.y-b.y)<(a.h+b.h)/2-5}
-function tick(t){if(state!=='playing')return;const dt=Math.min(32,t-last||16);last=t;frame++;speed=3.1+Math.min(3,score/900);
+function tick(t){if(state!=='playing')return;const dt=Math.min(32,t-last||16);last=t;frame++;speed=4+Math.min(4,score/250);
  if(keys.left)plane.x-=6.2;if(keys.right)plane.x+=6.2;if(pointer!==null)plane.x+=(pointer-plane.x)*.18;plane.x=Math.max(35,Math.min(W-35,plane.x));
- if(frame%Math.max(22,Math.floor(48-score/160))===0)spawn();
+ if(frame%Math.max(15,Math.floor(38-score/100))===0)spawn();
  objects.forEach(o=>o.y+=o.vy);objects=objects.filter(o=>o.y<H+50);
  for(const o of objects){if(hit({x:plane.x,y:plane.y,w:35,h:40},o)){if(o.type==='chip'){o.type='collected';chips++;score+=10;burst(o.x,o.y,'#c9f36a')}else{burst(plane.x,plane.y,'#ff705d');finish();break}}}
  objects=objects.filter(o=>o.type!=='collected');particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life--});particles=particles.filter(p=>p.life>0);
