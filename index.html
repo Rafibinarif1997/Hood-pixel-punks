@@ -171,7 +171,8 @@ footer{border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-
   } catch (_) {
     browserId='hpp-session-'+Date.now()+'-'+Math.random().toString(36).slice(2);
   }
-  document.getElementById('openGtd').addEventListener('click',()=>gtdModal.classList.add('open'));
+  const openGtdButton=document.getElementById('openGtd');
+  if(openGtdButton) openGtdButton.addEventListener('click',()=>gtdModal.classList.add('open'));
   document.getElementById('closeGtd').addEventListener('click',()=>gtdModal.classList.remove('open'));
   document.getElementById('createXPost').addEventListener('click',e=>{
     e.preventDefault();
