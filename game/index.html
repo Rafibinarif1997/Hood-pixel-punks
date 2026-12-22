@@ -98,14 +98,36 @@ async function waitForReceipt(hash){for(let i=0;i<120;i++){const r=await window.
 async function api(body){const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw new Error(data.error||"Game server request failed");return data}
 async function connectWallet(){
  const btn=$('connectWallet');
- if(!window.ethereum){btn.textContent='NO WALLET FOUND';return}
+ const provider=window.ethereum||(window.ethereum&&window.ethereum.providers&&window.ethereum.providers[0]);
+ if(!provider){btn.textContent='OPEN IN WALLET BROWSER';showError('No wallet provider found. Open this game inside MetaMask or another EVM wallet browser.');return}
  try{
-  const accounts=await window.ethereum.request({method:'eth_requestAccounts'});
+  btn.textContent='CONNECTING…';
+  const accounts=await provider.request({method:'eth_requestAccounts'});
   walletAddress=accounts&&accounts[0]?accounts[0]:'';
-  if(!walletAddress){btn.textContent='CONNECT WALLET';return}
+  if(!walletAddress){btn.textContent='CONNECT WALLET';showError('No wallet account was returned.');return}
   btn.textContent=walletAddress.slice(0,6)+'…'+walletAddress.slice(-4);
-  await ensureNetwork();const tokenBalance=await readTokenBalance(walletAddress);$('walletBalance').textContent=formatBalance(tokenBalance)+' HPP';await loadHistory();
- }catch(err){btn.textContent='CONNECT WALLET';$('walletBalance').textContent='NOT CONNECTED';showError(err.message)}
+  $('walletBalance').textContent='CHECKING…';
+  try{
+   await ensureNetwork();
+  }catch(networkError){
+   $('walletBalance').textContent='SWITCH TO ROBINHOOD CHAIN';
+   showError('Wallet connected. Please switch to Robinhood Chain (4663) to play. '+networkError.message);
+   await loadHistory();
+   return;
+  }
+  try{
+   const tokenBalance=await readTokenBalance(walletAddress);
+   $('walletBalance').textContent=formatBalance(tokenBalance)+' HPP';
+  }catch(balanceError){
+   $('walletBalance').textContent='BALANCE UNAVAILABLE';
+   console.warn('HPP balance lookup failed:',balanceError);
+  }
+  await loadHistory();
+ }catch(err){
+  btn.textContent=walletAddress?walletAddress.slice(0,6)+'…'+walletAddress.slice(-4):'CONNECT WALLET';
+  $('walletBalance').textContent='NOT CONNECTED';
+  showError(err.message||'Wallet connection was rejected.');
+ }
 }
 $('connectWallet').addEventListener('click',connectWallet);
 if(window.ethereum){
