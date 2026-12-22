@@ -16,27 +16,29 @@
 <body>
 <header class="wrap top"><a class="brand" href="./index.html"><i class="mark"></i> Hood Pixel Punks</a><a class="back" href="./index.html">← COLLECTION</a></header>
 <main class="wrap">
-<section class="hero"><div><p class="eyebrow">HOOD PIXEL PUNKS / ARCADE</p><h1>GAMES</h1></div><p class="intro">Take the controls, dodge the danger, and see how far you can fly. Connect your wallet to prepare for real HPP integration. Token contract details are pending.</p></section>
-<section class="stats" aria-label="Player stats"><div class="stat"><small>DEMO BALANCE</small><strong id="balance">1000 HPP</strong></div><div class="stat"><small>WALLET HPP</small><strong id="walletBalance">CA PENDING</strong></div><div class="stat"><small>BEST SCORE</small><strong id="best">0</strong></div><div class="stat"><small>LAST REWARD</small><strong id="lastReward">0 HPP</strong></div></section>
+<section class="hero"><div><p class="eyebrow">HOOD PIXEL PUNKS / ARCADE</p><h1>GAMES</h1></div><p class="intro">Fly through the sky, dodge hazards and collect real HPP rewards. Connect your wallet to play.</p></section>
+<section class="stats" aria-label="Player stats"><div class="stat"><small>ENTRY FEE</small><strong>100 HPP / RUN</strong></div><div class="stat"><small>WALLET HPP</small><strong id="walletBalance">CA PENDING</strong></div><div class="stat"><small>BEST SCORE</small><strong id="best">0</strong></div><div class="stat"><small>LAST REWARD</small><strong id="lastReward">0 HPP</strong></div></section>
 <section class="game-shell">
 <div class="game-top"><span>✦ SKY FLIGHT / ARCADE MODE</span><span class="live" id="status">READY</span><button class="wallet-btn" id="connectWallet">CONNECT WALLET</button></div>
 <div class="canvas-wrap"><canvas id="game" width="960" height="540" aria-label="Airplane arcade game"></canvas>
-<div class="overlay" id="overlay"><div class="panel"><p class="eyebrow">PILOT, READY?</p><h2>TAKE OFF</h2><p>Fly through the sky, avoid hazards and collect HPP chips. Each run uses <b>100 demo HPP</b>. Earn <b>10 demo HPP per chip</b> with no reward cap. Your demo balance and scores stay on this device.</p><button class="primary" id="start">START RUN · 100 HPP</button><div class="fine">DEMO MODE · NO REAL TOKENS OR BLOCKCHAIN TRANSACTIONS</div></div></div></div>
+<div class="overlay" id="overlay"><div class="panel"><p class="eyebrow">PILOT, READY?</p><h2>TAKE OFF</h2><p>Pay <b>100 HPP</b> to start. Collect chips to earn <b>10 HPP per chip</b>. Rewards are sent after server validation.</p><button class="primary" id="start">PAY 100 HPP & START</button><div class="fine">REAL TOKEN TRANSACTIONS · ROBINHOOD CHAIN</div></div></div></div>
 <div class="hud"><span>SCORE <b id="score">0000</b></span><span>CHIPS <b id="chips">0</b></span><span>RUN <b id="runState">WAITING</b></span><div class="game-actions"><button id="pause" disabled>PAUSE</button><button id="restart" disabled>RESTART</button></div></div>
 </section>
 <div class="mobile-controls"><button id="left" aria-label="Move left">◀</button><button id="right" aria-label="Move right">▶</button></div>
 <section class="below"><article class="info"><h3>HOW TO PLAY</h3><ul><li>Use ← → or A / D to steer the plane.</li><li>On mobile, hold the arrow buttons or drag across the game.</li><li>Avoid storm clouds and incoming hazards.</li><li>Collect glowing HPP chips to boost your score.</li><li>Collect more HPP chips to increase your score and demo reward.</li></ul></article><article class="info"><h3>LOCAL HIGH SCORES</h3><table class="leader" id="leader"><tr><td>NO RUNS YET</td><td>—</td></tr></table><p>Scores are stored locally in this browser for demo purposes.</p></article></section>
-<p class="disclaimer">Wallet connection is available, but real HPP balance reads and token transfers remain disabled until the official HPP contract address and payment/reward setup are provided. Demo balance is not real HPP. Demo balance and leaderboard data are stored in browser storage and can be reset. Real-token integration will require a secure on-chain design and server-side validation.</p>
+<p class="disclaimer">Entry payments are transferred on-chain to the project treasury. Rewards are paid after server-side checks. Never approve or sign transactions you do not understand.</p>
 </main>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
-const W=960,H=540,ENTRY=100,START_BALANCE=1000;
-let balance=Number(localStorage.getItem('hpp_demo_balance'));if(!Number.isFinite(balance)||balance<0)balance=START_BALANCE;
+const W=960,H=540,ENTRY=100;
+const TOKEN="0x4928D98820D36f74892310cB291153dEeb917f73",TREASURY="0xC59302950fFFC3E9E268d64b4c8B092e65Fec8A4",CHAIN_HEX="0x1237",API="https://manewphhxxhzargnykav.supabase.co/functions/v1/hpp-arcade";
+let activeRunId="";
+ 
 let best=Number(localStorage.getItem('hpp_demo_best'))||0,records=JSON.parse(localStorage.getItem('hpp_demo_scores')||'[]');
 let walletAddress='',state='ready',score=0,chips=0,plane={x:W/2,y:H-100,w:46,h:54},objects=[],particles=[],frame=0,speed=4.2,last=0,raf=0,keys={left:false,right:false},pointer=null;
-const save=()=>{localStorage.setItem('hpp_demo_balance',String(balance));localStorage.setItem('hpp_demo_best',String(best));localStorage.setItem('hpp_demo_scores',JSON.stringify(records.slice(0,5)))};
-function updateStats(){$('balance').textContent=Math.floor(balance)+' HPP';$('best').textContent=best;$('lastReward').textContent=(Number(localStorage.getItem('hpp_demo_last')||0))+' HPP'}
+const save=()=>{localStorage.setItem('hpp_demo_best',String(best));localStorage.setItem('hpp_demo_scores',JSON.stringify(records.slice(0,5)))};
+function updateStats(){$('best').textContent=best;$('lastReward').textContent=(Number(localStorage.getItem('hpp_demo_last')||0))+' HPP'}
 function drawSky(){
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#66bce3');g.addColorStop(.7,'#c5e8e9');g.addColorStop(1,'#f4d9a3');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#fff4c4';ctx.fillRect(760,58,48,48);ctx.fillRect(772,46,24,72);ctx.fillRect(748,70,72,24);
@@ -58,10 +60,9 @@ function tick(t){if(state!=='playing')return;const dt=Math.min(32,t-last||16);la
  objects=objects.filter(o=>o.type!=='collected');particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life--});particles=particles.filter(p=>p.life>0);
  $('score').textContent=String(score).padStart(4,'0');$('chips').textContent=chips;draw();if(state==='playing')raf=requestAnimationFrame(tick);
 }
-function finish(){state='over';cancelAnimationFrame(raf);$('status').textContent='RUN OVER';$('runState').textContent='CRASHED';$('pause').disabled=true;$('restart').disabled=false;const reward=chips*10;balance+=reward;best=Math.max(best,score);records.push({score,reward,date:new Date().toLocaleDateString()});records.sort((a,b)=>b.score-a.score);records=records.slice(0,5);localStorage.setItem('hpp_demo_last',String(reward));save();updateStats();renderLeader();$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><p class="eyebrow">FLIGHT COMPLETE</p><h2>GOOD RUN!</h2><p>Score: <b>'+score+'</b><br>Chips collected: <b>'+chips+'</b><br>Demo reward: <b>'+reward+' HPP</b></p><button class="primary" id="again">FLY AGAIN · 100 HPP</button><div class="fine">Demo rewards have no real-world value.</div></div>';$('again').onclick=start}
-function start(){if(balance<ENTRY){$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><h2>LOW BALANCE</h2><p>You need 100 demo HPP to start a run.</p><button class="primary" id="resetDemo">RESET DEMO BALANCE</button></div>';$('resetDemo').onclick=()=>{balance=START_BALANCE;save();updateStats();showReady()};return}
- balance-=ENTRY;save();updateStats();state='playing';score=0;chips=0;frame=0;speed=5.2;objects=[];particles=[];plane.x=W/2;$('score').textContent='0000';$('chips').textContent='0';$('status').textContent='IN FLIGHT';$('runState').textContent='FLYING';$('overlay').classList.add('hidden');$('pause').disabled=false;$('restart').disabled=false;last=performance.now();draw();raf=requestAnimationFrame(tick)}
-function showReady(){$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><p class="eyebrow">PILOT, READY?</p><h2>TAKE OFF</h2><p>Each flight uses <b>100 demo HPP</b>. Earn <b>10 demo HPP per chip</b> you collect. There is no maximum reward limit.</p><button class="primary" id="startAgain">START RUN · 100 HPP</button><div class="fine">DEMO MODE · NO REAL TOKENS</div></div>';$('startAgain').onclick=start}
+async function finish(){state='over';cancelAnimationFrame(raf);$('status').textContent='VERIFYING';$('runState').textContent='CHECKING';$('pause').disabled=true;$('restart').disabled=true;const submittedChips=chips;best=Math.max(best,score);records.push({score,reward:submittedChips*10,date:new Date().toLocaleDateString()});records.sort((a,b)=>b.score-a.score);records=records.slice(0,5);save();updateStats();renderLeader();$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><h2>VERIFYING</h2><p>Checking your chips and preparing your HPP reward…</p></div>';try{const result=await api({action:"claim",wallet:walletAddress,runId:activeRunId,chips:submittedChips});const reward=Number(result.reward||0);localStorage.setItem('hpp_demo_last',String(reward));updateStats();$('status').textContent='REWARD SENT';$('overlay').innerHTML='<div class="panel"><h2>GOOD RUN!</h2><p>Score: <b>'+score+'</b><br>Chips: <b>'+submittedChips+'</b><br>Reward sent: <b>'+reward+' HPP</b></p><p style="word-break:break-all;font-size:10px">TX: '+result.rewardTxHash+'</p><button class="primary" id="again">FLY AGAIN · 100 HPP</button></div>';$('again').onclick=showReady}catch(err){$('status').textContent='CLAIM FAILED';$('overlay').innerHTML='<div class="panel"><h2>REWARD PENDING</h2><p>'+escapeHtml(err.message)+'</p><button class="primary" id="again">BACK</button></div>';$('again').onclick=showReady}$('restart').disabled=false}
+async function start(){if(!walletAddress){showError("Connect your wallet first.");return}const btn=document.querySelector("#overlay .primary");if(btn)btn.disabled=true;try{await ensureNetwork();const bal=await readTokenBalance(walletAddress);if(bal<100n*10n**18n)throw new Error("Insufficient HPP balance. You need at least 100 HPP.");$('status').textContent='CONFIRM PAYMENT';const txHash=await payEntry();$('status').textContent='CONFIRMING PAYMENT';await waitForReceipt(txHash);const started=await api({action:"start",wallet:walletAddress,entryTxHash:txHash});activeRunId=started.runId}catch(err){showError(err.message);return}state='playing';score=0;chips=0;frame=0;speed=5.2;objects=[];particles=[];plane.x=W/2;$('score').textContent='0000';$('chips').textContent='0';$('status').textContent='IN FLIGHT';$('runState').textContent='FLYING';$('overlay').classList.add('hidden');$('pause').disabled=false;$('restart').disabled=false;last=performance.now();draw();raf=requestAnimationFrame(tick)}
+function showReady(){$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><p class="eyebrow">PILOT, READY?</p><h2>TAKE OFF</h2><p>Each flight costs <b>100 HPP</b>. Earn <b>10 HPP per chip</b> after validation.</p><button class="primary" id="startAgain">PAY 100 HPP & START</button><div class="fine">REAL HPP · ROBINHOOD CHAIN</div></div>';$('startAgain').onclick=start}
 function pause(){if(state==='playing'){state='paused';cancelAnimationFrame(raf);$('status').textContent='PAUSED';$('runState').textContent='PAUSED';$('pause').textContent='RESUME';$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><h2>PAUSED</h2><p>Your flight is waiting.</p><button class="primary" id="resume">RESUME FLIGHT</button></div>';$('resume').onclick=resume}else if(state==='paused')resume()}
 function resume(){state='playing';$('overlay').classList.add('hidden');$('status').textContent='IN FLIGHT';$('runState').textContent='FLYING';$('pause').textContent='PAUSE';last=performance.now();raf=requestAnimationFrame(tick)}
 function renderLeader(){$('leader').innerHTML=records.length?records.map((r,i)=>'<tr><td>#'+(i+1)+' · '+r.date+'</td><td>'+r.score+' PTS</td></tr>').join(''):'<tr><td>NO RUNS YET</td><td>—</td></tr>'}
@@ -69,6 +70,14 @@ $('start').onclick=start;$('pause').onclick=pause;$('restart').onclick=()=>{if(s
 canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();pointer=(e.clientX-r.left)/r.width*W});canvas.addEventListener('pointermove',e=>{if(e.buttons){const r=canvas.getBoundingClientRect();pointer=(e.clientX-r.left)/r.width*W}});canvas.addEventListener('pointerup',()=>pointer=null);canvas.addEventListener('pointercancel',()=>pointer=null);
 document.addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key)){keys.left=true;e.preventDefault()}if(['ArrowRight','d','D'].includes(e.key)){keys.right=true;e.preventDefault()}if(e.key===' '&&state==='playing'){e.preventDefault();pause()}});document.addEventListener('keyup',e=>{if(['ArrowLeft','a','A'].includes(e.key))keys.left=false;if(['ArrowRight','d','D'].includes(e.key))keys.right=false});
 updateStats();renderLeader();draw();
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showError(message){$("overlay").classList.remove("hidden");$("overlay").innerHTML='<div class="panel"><h2>TRANSACTION NOT STARTED</h2><p>'+escapeHtml(message)+'</p><button class="primary" id="retry">TRY AGAIN</button></div>';$("retry").onclick=showReady;$("status").textContent="READY"}
+async function ensureNetwork(){let id=await window.ethereum.request({method:"eth_chainId"});if(id!==CHAIN_HEX){try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN_HEX}]})}catch(e){if(e.code!==4902)throw e;await window.ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:CHAIN_HEX,chainName:"Robinhood Chain",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://rpc.mainnet.chain.robinhood.com"],blockExplorerUrls:["https://robinhoodchain.blockscout.com"]}]})}}}
+async function readTokenBalance(address){const data="0x70a08231"+address.toLowerCase().replace("0x","").padStart(64,"0");const raw=await window.ethereum.request({method:"eth_call",params:[{to:TOKEN,data},"latest"]});return BigInt(raw)}
+function formatBalance(v){return (Number(v)/1e18).toLocaleString(undefined,{maximumFractionDigits:4})}
+async function payEntry(){const amount=(100n*10n**18n).toString(16).padStart(64,"0"),to=TREASURY.toLowerCase().replace("0x","").padStart(64,"0");return await window.ethereum.request({method:"eth_sendTransaction",params:[{from:walletAddress,to:TOKEN,data:"0xa9059cbb"+to+amount}]})}
+async function waitForReceipt(hash){for(let i=0;i<90;i++){const r=await window.ethereum.request({method:"eth_getTransactionReceipt",params:[hash]});if(r){if(r.status!=="0x1")throw new Error("Entry payment transaction failed.");return r}await new Promise(resolve=>setTimeout(resolve,2000))}throw new Error("Payment confirmation timed out. Check the transaction before retrying.")}
+async function api(body){const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw new Error(data.error||"Game server request failed");return data}
 async function connectWallet(){
  const btn=$('connectWallet');
  if(!window.ethereum){btn.textContent='NO WALLET FOUND';return}
@@ -77,15 +86,15 @@ async function connectWallet(){
   walletAddress=accounts&&accounts[0]?accounts[0]:'';
   if(!walletAddress){btn.textContent='CONNECT WALLET';return}
   btn.textContent=walletAddress.slice(0,6)+'…'+walletAddress.slice(-4);
-  $('walletBalance').textContent='CA PENDING';
- }catch(err){btn.textContent='CONNECT WALLET';$('walletBalance').textContent='NOT CONNECTED'}
+  await ensureNetwork();const tokenBalance=await readTokenBalance(walletAddress);$('walletBalance').textContent=formatBalance(tokenBalance)+' HPP';
+ }catch(err){btn.textContent='CONNECT WALLET';$('walletBalance').textContent='NOT CONNECTED';showError(err.message)}
 }
 $('connectWallet').addEventListener('click',connectWallet);
 if(window.ethereum){
  window.ethereum.on?.('accountsChanged',accounts=>{
   walletAddress=accounts&&accounts[0]?accounts[0]:'';
   $('connectWallet').textContent=walletAddress?walletAddress.slice(0,6)+'…'+walletAddress.slice(-4):'CONNECT WALLET';
-  $('walletBalance').textContent='CA PENDING';
+  if(walletAddress)readTokenBalance(walletAddress).then(v=>$('walletBalance').textContent=formatBalance(v)+' HPP').catch(()=>$('walletBalance').textContent='BALANCE ERROR');else $('walletBalance').textContent='CONNECT WALLET';
  });
 }
 
