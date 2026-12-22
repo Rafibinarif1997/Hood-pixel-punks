@@ -25,7 +25,7 @@
 <div class="hud"><span>SCORE <b id="score">0000</b></span><span>CHIPS <b id="chips">0</b></span><span>RUN <b id="runState">WAITING</b></span><div class="game-actions"><button id="pause" disabled>PAUSE</button><button id="restart" disabled>RESTART</button></div></div>
 </section>
 <div class="mobile-controls"><button id="left" aria-label="Move left">◀</button><button id="right" aria-label="Move right">▶</button></div>
-<section class="below"><article class="info"><h3>HOW TO PLAY</h3><ul><li>Use ← → or A / D to steer the plane.</li><li>On mobile, hold the arrow buttons or drag across the game.</li><li>Avoid storm clouds and incoming hazards.</li><li>Collect glowing HPP chips to boost your score.</li><li>Collect more HPP chips to increase your score and demo reward.</li></ul></article><article class="info"><h3>REAL REWARD HISTORY</h3><table class="leader" id="leader"><tr><td colspan="3">LOADING VERIFIED HISTORY…</td></tr></table><p id="historyNote">Recent successful HPP payouts from the game treasury.</p></article></section>
+<section class="below"><article class="info"><h3>HOW TO PLAY</h3><ul><li>Use ← → or A / D to steer the plane.</li><li>On mobile, hold the arrow buttons or drag across the game.</li><li>Avoid storm clouds and incoming hazards.</li><li>Collect glowing HPP chips to boost your score.</li><li>Collect more HPP chips to increase your score and demo reward.</li></ul></article><article class="info"><h3>REAL REWARD HISTORY</h3><table class="leader" id="leader"><tr><td colspan="4">LOADING VERIFIED HISTORY…</td></tr></table><p id="historyNote">Recent successful HPP payouts from the game treasury.</p></article></section>
 <p class="disclaimer">Entry payments are transferred on-chain to the project treasury. Rewards are paid after server-side checks. Never approve or sign transactions you do not understand.</p>
 </main>
 <script>
@@ -66,13 +66,14 @@ function showReady(){$('overlay').classList.remove('hidden');$('overlay').innerH
 function pause(){if(state==='playing'){state='paused';cancelAnimationFrame(raf);$('status').textContent='PAUSED';$('runState').textContent='PAUSED';$('pause').textContent='RESUME';$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><h2>PAUSED</h2><p>Your flight is waiting.</p><button class="primary" id="resume">RESUME FLIGHT</button></div>';$('resume').onclick=resume}else if(state==='paused')resume()}
 function resume(){state='playing';$('overlay').classList.add('hidden');$('status').textContent='IN FLIGHT';$('runState').textContent='FLYING';$('pause').textContent='PAUSE';last=performance.now();raf=requestAnimationFrame(tick)}
 function renderLeader(){
- $('leader').innerHTML=records.length?'<tr><th>PLAYER</th><th>CHIPS</th><th>REWARD / TX</th></tr>'+records.map(r=>{
+ $('leader').innerHTML=records.length?'<tr><th>PLAYER</th><th>CHIPS</th><th>REWARD</th><th>TRANSACTIONS</th></tr>'+records.map(r=>{
   const wallet=String(r.wallet||'');
   const shortWallet=wallet?wallet.slice(0,6)+'…'+wallet.slice(-4):'Unknown';
   const reward=Number(r.reward||0).toLocaleString(undefined,{maximumFractionDigits:4});
   const tx=String(r.rewardTxHash||'');
-  return '<tr><td>'+shortWallet+'<br><small>'+new Date(r.createdAt).toLocaleString()+'</small></td><td>'+(Number(r.chips)||0)+'</td><td><b>'+reward+' HPP</b><br><a target="_blank" rel="noopener" href="https://robinhoodchain.blockscout.com/tx/'+tx+'">VIEW TX ↗</a></td></tr>';
- }).join(''):'<tr><td colspan="3">NO VERIFIED REWARDS YET</td></tr>';
+  const entryTx=String(r.entryTxHash||'');
+  return '<tr><td>'+shortWallet+'<br><small>'+new Date(r.createdAt).toLocaleString()+'</small></td><td>'+(Number(r.chips)||0)+'</td><td><b>'+reward+' HPP</b></td><td><a target="_blank" rel="noopener" href="https://robinhoodchain.blockscout.com/tx/'+entryTx+'">ENTRY ↗</a><br><a target="_blank" rel="noopener" href="https://robinhoodchain.blockscout.com/tx/'+tx+'">REWARD ↗</a></td></tr>';
+ }).join(''):'<tr><td colspan="4">NO VERIFIED REWARDS YET</td></tr>';
 }
 async function loadHistory(){
  try{
